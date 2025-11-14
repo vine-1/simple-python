@@ -1,0 +1,27 @@
+{
+  "family": "python-cicd-app",
+  "networkMode": "awsvpc",
+  "executionRoleArn": "arn:aws:iam::REPLACE_ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "python-cicd-app",
+      "image": "REPLACE_IMAGE",
+      "portMappings": [
+        {
+          "containerPort": 5000,
+          "hostPort": 5000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        { "name": "MONGODB_URI", "value": "REPLACE_MONGODB_URI" },
+        { "name": "DB_NAME", "value": "demo_db" },
+        { "name": "COLLECTION", "value": "items" }
+      ]
+    }
+  ],
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512"
+}
